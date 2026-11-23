@@ -5,12 +5,12 @@ dotenv.config();
 
 const app = express();
 
-const port = process.env.PORT || 8001
+const port = process.env.PORT || 6001
 
 app.get("/", (req, res) => {
-  res.send("hello from auth");
+  res.send("hello from auth service");
 });
 
 app.listen(port, () => {
-  console.log(`gateway listening at: ${port}`);
+  console.log(`auth service listening at: ${port}`);
 });
