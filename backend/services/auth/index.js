@@ -1,11 +1,12 @@
 import express from "express";
 import dotenv from "dotenv";
+import { connectDb } from "./configs/db.js";
 
 dotenv.config();
 
 const app = express();
 
-const port = process.env.PORT || 6001
+const port = process.env.PORT || 6001;
 
 app.get("/", (req, res) => {
   res.send("hello from auth service");
@@ -13,4 +14,5 @@ app.get("/", (req, res) => {
 
 app.listen(port, () => {
   console.log(`auth service listening at: ${port}`);
+  connectDb();
 });
