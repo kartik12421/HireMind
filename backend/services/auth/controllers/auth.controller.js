@@ -1,6 +1,7 @@
 import { app } from "../configs/firebase";
 import { getAuth } from "firebase-admin/auth";
 import User from "../models/user.model";
+import crypto from "crypto";
 
 export const GoogleAuth = async (req, res) => {
   try {
@@ -9,8 +10,24 @@ export const GoogleAuth = async (req, res) => {
     let user = await User.findOne({
       firebaseId: decoded.uid,
     });
-    if (!user) {}
+    if (!user) {
+      user = await User.create({
+        firebaseId: decoded.uid,
+        name: decoded.name,
+        email: decoded.email,
+      });
+    }
+
+    const sessionId = crypto.randomUUID();
+    res.cookie("session", sessionId, {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      httponly: true,
+      sameSite: "strict",
+      secure: false,
+    });
+
+    return res.status(200).json({ message: "user created successfully" });
   } catch (error) {
-    return error;
+    res.status(500).json({ message: "internal server error" });
   }
 };
