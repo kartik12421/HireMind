@@ -2,6 +2,7 @@ import { app } from "../configs/firebase";
 import { getAuth } from "firebase-admin/auth";
 import User from "../models/user.model";
 import crypto from "crypto";
+import redis from "../../../shared/redis/redis";
 
 export const GoogleAuth = async (req, res) => {
   try {
@@ -19,6 +20,19 @@ export const GoogleAuth = async (req, res) => {
     }
 
     const sessionId = crypto.randomUUID();
+
+    await redis.set(
+      `session: ${sessionId}`,
+      JSON.stringify({
+        userId: user._id,
+        name: user.name,
+        email: user.email,
+        interviewCoins: user.interviewCoins,
+      }),
+      "EX",
+      7 * 24 * 60 * 60,
+    );
+
     res.cookie("session", sessionId, {
       maxAge: 7 * 24 * 60 * 60 * 1000,
       httponly: true,
@@ -29,5 +43,27 @@ export const GoogleAuth = async (req, res) => {
     return res.status(200).json({ message: "user created successfully" });
   } catch (error) {
     res.status(500).json({ message: "internal server error" });
+  }
+};
+
+export const LogOut = async () => {
+  try {
+    const sessionId = req.cookies?.session;
+    if (sessionId) {
+      await redis.del(`session: ${sessionId}`);
+    }
+    res.clearCookie("session", {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      httponly: true,
+      sameSite: "strict",
+    });
+
+    return res
+      .status(200)
+      .json({ success: true, message: "LogOut successfully" });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ success: false, message: `LogOut error: ${error}` });
   }
 };
