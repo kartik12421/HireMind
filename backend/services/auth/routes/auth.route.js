@@ -1,5 +1,5 @@
 import express from "express";
-import { GoogleAuth, LogOut } from "../controllers/auth.controller";
+import { GoogleAuth, LogOut } from "../controllers/auth.controller.js";
 
 const authRouter = express.Router();
 
