@@ -1,4 +1,5 @@
-import React from "react";
+import { motion } from "motion/react";
+import { FcGoogle } from "react-icons/fc";
 import { FaX } from "react-icons/fa6";
 
 function Login({ onClose }) {
@@ -15,10 +16,32 @@ function Login({ onClose }) {
           </button>
 
           <h2 className="text-lg font-bold text-center mb-2 text-white">
-            Sign in to <span className="font-extrabold text-lg tracking-wide text-[#00FFFF]">HireMind</span>
+            Sign in to{" "}
+            <span className="font-extrabold text-lg tracking-wide text-[#00FFFF]">
+              HireMind
+            </span>
           </h2>
-          <p className="text-white/45 text-center text-xs">Continue your AI journey with HireMind</p>
+          <p className="text-white/45 text-center text-xs">
+            Continue your AI journey with HireMind
+          </p>
+
+          <div className="mt-7">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.9 }}
+              className="w-full flex items-center justify-center gap-3 py-3 rounded-xl border border-white/15 bg-white/10 backdrop-blur-md hover:border-white/25 hover:bg-white/[0.14] shadow-inner transition-all"
+            >
+              <FcGoogle size={20} aria-hidden="true" />
+              <span className="text-sm font-medium text-white">Continue with Google</span>
+            </motion.button>
+          </div>
         </div>
+
+        <div className="relative border-t border-white/10 bg-black/30 p-4 text-center">
+        <p className="text-white/50 text-xs">Made by KJ with power of Firebase</p>
+        </div>
+
+
       </div>
     </div>
   );
