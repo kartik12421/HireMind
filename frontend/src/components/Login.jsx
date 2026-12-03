@@ -11,11 +11,11 @@ function Login({ onClose }) {
       const result = await signInWithPopup(auth, provider);
       const token = await result.user.getIdToken();
       const response = await api.post("/api/auth/login", { token });
+      console.log(response.data);
 
       onClose();
-      console.log(response.data);
     } catch (error) {
-      console.log(error);
+      console.error("Login failed at step:", error.response?.data || error.message);
     }
   };
   return (

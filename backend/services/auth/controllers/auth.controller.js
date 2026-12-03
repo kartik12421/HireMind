@@ -6,7 +6,7 @@ import redis from "../../../shared/redis/redis.js";
 
 export const GoogleAuth = async (req, res) => {
   try {
-    const { token } = req.body();
+    const { token } = req.body;
     const decoded = await getAuth(app).verifyIdToken(token);
     let user = await User.findOne({
       firebaseId: decoded.uid,
@@ -42,7 +42,7 @@ export const GoogleAuth = async (req, res) => {
 
     return res.status(200).json({ message: "user created successfully" });
   } catch (error) {
-    res.status(500).json({ message: "internal server error" });
+    res.status(500).json({ message: "internal server error", error: error.message });
   }
 };
 
