@@ -1,18 +1,30 @@
 import express from "express";
 import dotenv from "dotenv";
 import proxy from "express-http-proxy";
+import cors from "cors";
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
 const app = express();
+app.use(express.json());
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+  }),
+);
+app.use(morgan("dev"));
+app.use(cookieParser())
 
-const port = process.env.PORT || 6000;
+const port = process.env.PORT || 8000;
 
 app.get("/", (req, res) => {
   res.send("hello from gateway");
 });
 
-app.use("/api/auth", proxy(process.env.AUTH_SERVICE_URL))
+app.use("/api/auth", proxy(process.env.AUTH_SERVICE_URL));
 
 app.listen(port, () => {
   console.log(`gateway listening at: ${port}`);

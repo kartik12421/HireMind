@@ -1,8 +1,23 @@
 import { motion } from "motion/react";
 import { FcGoogle } from "react-icons/fc";
 import { FaX } from "react-icons/fa6";
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../../utils/firebase.js";
+import api from "../../utils/axios.js";
 
 function Login({ onClose }) {
+  const handleAuth = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const token = await result.user.getIdToken();
+      const response = await api.post("/api/auth/login", { token });
+
+      onClose();
+      console.log(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-md px-4">
       <div className="relative w-full max-w-sm bg-[#0A0A0A]/80 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.25)]">
@@ -27,21 +42,24 @@ function Login({ onClose }) {
 
           <div className="mt-7">
             <motion.button
+              onClick={handleAuth}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.9 }}
               className="w-full flex items-center justify-center gap-3 py-3 rounded-xl border border-white/15 bg-white/10 backdrop-blur-md hover:border-white/25 hover:bg-white/[0.14] shadow-inner transition-all"
             >
               <FcGoogle size={20} aria-hidden="true" />
-              <span className="text-sm font-medium text-white">Continue with Google</span>
+              <span className="text-sm font-medium text-white">
+                Continue with Google
+              </span>
             </motion.button>
           </div>
         </div>
 
         <div className="relative border-t border-white/10 bg-black/30 p-4 text-center">
-        <p className="text-white/50 text-xs">Made by KJ with power of Firebase</p>
+          <p className="text-white/50 text-xs">
+            Made by KJ with power of Firebase
+          </p>
         </div>
-
-
       </div>
     </div>
   );
