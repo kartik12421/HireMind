@@ -38,6 +38,7 @@ export const GoogleAuth = async (req, res) => {
       httponly: true,
       sameSite: "strict",
       secure: false,
+      path: "/",
     });
 
     return res.status(200).json({ message: "user created successfully" });
@@ -46,16 +47,17 @@ export const GoogleAuth = async (req, res) => {
   }
 };
 
-export const LogOut = async () => {
+export const LogOut = async (req, res) => {
   try {
     const sessionId = req.cookies?.session;
     if (sessionId) {
       await redis.del(`session: ${sessionId}`);
     }
     res.clearCookie("session", {
-      maxAge: 7 * 24 * 60 * 60 * 1000,
       httponly: true,
       sameSite: "strict",
+      secure: false,
+      path: "/",
     });
 
     return res

@@ -8,7 +8,7 @@ export const isAuth = async (req, res, next) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const session = redis.get(`sssion:${sessionId}`);
+    const session = await redis.get(`session: ${sessionId}`);
 
     if (!session) {
       return res.status(401).json({ message: "Session expired" });
