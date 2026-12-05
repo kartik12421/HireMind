@@ -5,17 +5,21 @@ import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../../utils/firebase.js";
 import api from "../../utils/axios.js";
 
-function Login({ onClose }) {
+function Login({ onClose, setUser }) {
   const handleAuth = async () => {
     try {
       const result = await signInWithPopup(auth, provider);
       const token = await result.user.getIdToken();
       const response = await api.post("/api/auth/login", { token });
-      console.log(response.data);
+
+      setUser(response?.data?.user);
 
       onClose();
     } catch (error) {
-      console.error("Login failed at step:", error.response?.data || error.message);
+      console.error(
+        "Login failed at step:",
+        error.response?.data || error.message,
+      );
     }
   };
   return (

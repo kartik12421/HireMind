@@ -3,7 +3,7 @@ import { FaArrowAltCircleRight, FaHireAHelper } from "react-icons/fa";
 import Login from "../components/Login.jsx";
 import { useState } from "react";
 
-function Home() {
+function Home({ setUser }) {
   const [displayLogin, setShowlogin] = useState(false);
   return (
     <div className="bg-white text-[#0A0A0A] font-sans min-h-screen overflow-x-hidden">
@@ -30,7 +30,9 @@ function Home() {
       {/* Main section */}
       <section className="relative pt-20 pb-14 overflow-hidden bg-[#F8F9FA]"></section>
 
-      {displayLogin && <Login onClose={() => setShowlogin(false)} />}
+      {displayLogin && (
+        <Login onClose={() => setShowlogin(false)} setUser={setUser} />
+      )}
     </div>
   );
 }
