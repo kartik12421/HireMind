@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { FaArrowAltCircleRight, FaHireAHelper } from "react-icons/fa";
+import { FiFileText, FiMic, FiBarChart2, FiMap } from "react-icons/fi";
 import Login from "../components/Login.jsx";
 import { useState } from "react";
 import dashboard from "../../assets/dashboard.png";
@@ -84,7 +85,7 @@ function Home({ setUser }) {
               <span className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-transparent pointer-events-none rounded-lg"></span>
             </motion.button>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -106,11 +107,73 @@ function Home({ setUser }) {
       <section className="py-16 bg-[#F8F9FA]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
-            <div></div>
+            <div className="inline-flex items-center px-3 py-1.5 rounded-full border border-black/15 bg-black/5 text-black/70 text-xs font-medium mb-4">
+              AI Powered Agents
+            </div>
 
-            <h2></h2>
+            <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[#0A0A0A] [text-shadow:0_4px_20px_rgba(0,0,0,0.1)]">
+              Specialized Agent for{" "}
+              <span className="block text-black/70">Every Interview Stage</span>
+            </h2>
 
-            <p></p>
+            <p className="text-black/50 text-sm max-w-2xl mx-auto mt-4 leading-relaxed">
+              HireMind.AI combines multiple AI agents that work together to help
+              you build your resume, practice interviews, receive detailed
+              feedback, and follow a personalized roadmap to land your dream
+              job.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: <FiFileText />,
+                title: "Resume Agent",
+                desc: "Create ATS friendly resume",
+              },
+              {
+                icon: <FiMic />,
+                title: "Interview Agent",
+                desc: "Conduct realestic HR, technical and coding interview",
+              },
+              {
+                icon: <FiBarChart2 />,
+                title: "Feedback Agent",
+                desc: "Get detailed answer analysis",
+              },
+              {
+                icon: <FiMap />,
+                title: "Roadmap Agent",
+                desc: "Generate personalized learning roadmapsbased on goals.",
+              },
+            ].map((agent, i) => {
+              return (
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.69, delay: i * 0.09 }}
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  key={i}
+                  className="group relative overflow-hidden bg-[#0A0A0A]/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-white/20 transition-all"
+                >
+                  <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  <div className="relative">
+                    <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white text-lg mb-4 shadow-inner">
+                      {agent.icon}
+                    </div>
+
+                    <h2 className="text-white font-semibold mb-2">
+                      {agent.title}
+                    </h2>
+
+                    <p className="text-white/60 text-sm">{agent.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -118,6 +181,18 @@ function Home({ setUser }) {
       {displayLogin && (
         <Login onClose={() => setShowlogin(false)} setUser={setUser} />
       )}
+
+      <footer className="border-t border-black/7 py-6 text-center bg-white">
+        <div className="flex items-center justify-center gap-2 mb-1.5">
+          <div className="w-5 h-5 rounded-md bg-[#0A0A0A] flex items-center justify-center">
+            <FaHireAHelper size={12} color="white" />
+          </div>
+          <span className="font-bold text-xs text-[0A0A0A]/70">HireMind</span>
+        </div>
+        <div className="text-black/90 text-sm">
+        © {new Date().getFullYear()} HireMind.Ai • All rights reserved
+        </div>
+      </footer>
     </div>
   );
 }
