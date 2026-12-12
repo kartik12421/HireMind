@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../../utils/axios.js";
 
 function Dashboard({ user, setUser }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogOut = async () => {
@@ -19,7 +19,7 @@ function Dashboard({ user, setUser }) {
       return false;
     }
   };
-  const navigate = useNavigate;
+  const navigate = useNavigate();
   return (
     <div className="bg-white min-h-screen text-[#0A0A0A] font-sans flex">
       {/* sidebar */}
