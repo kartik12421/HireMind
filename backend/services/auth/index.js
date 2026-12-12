@@ -16,7 +16,7 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-const port = process.env.PORT || 6001;
+const port = process.env.PORT || 8001;
 
 app.get("/", (req, res) => {
   res.send("hello from auth service");
