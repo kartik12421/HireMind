@@ -1,4 +1,4 @@
-import { SystemMessage } from "@langchain/core/messages";
+import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import llm from "../config/llm.js";
 
 export const resumeAgent = async (resumeText) => {
@@ -50,5 +50,8 @@ Response Format:
   "score":0,
   "recommendations":[]
 }`),
+    new HumanMessage(resumeText),
   ]);
+
+  return res.content
 };
