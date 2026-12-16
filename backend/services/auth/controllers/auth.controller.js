@@ -41,7 +41,15 @@ export const GoogleAuth = async (req, res) => {
       path: "/",
     });
 
-    return res.status(200).json({ message: "user created successfully" });
+    return res.status(200).json({
+      message: "user authenticated successfully",
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        interviewCoins: user.interviewCoins,
+      },
+    });
   } catch (error) {
     res.status(500).json({ message: "internal server error", error: error.message });
   }
