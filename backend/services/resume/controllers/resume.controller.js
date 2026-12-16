@@ -4,7 +4,7 @@ import extractText from "../config/pdf.js";
 import Resume from "../models/resume.model.js";
 import fs from "fs";
 
-export const uploadResume = async () => {
+export const uploadResume = async (req, res) => {
   try {
     const file = req.file;
     if (!file) {
@@ -28,7 +28,7 @@ export const uploadResume = async () => {
 
     const resumeData = JSON.parse(aiResponse);
 
-    let resume = await Resume.findOne(userId);
+    let resume = await Resume.findOne({ userId });
     if (resume) {
       Object.assign(resume, {
         ...resumeData,
@@ -57,6 +57,44 @@ export const uploadResume = async () => {
       await fs.unlink(file.path);
     }
 
+    return res.status(200).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getResume = async (req, res) => {
+  try {
+    const userId = req.headers["x-user-id"];
+
+    const cache = await redis.get(`resume: ${userId}`);
+
+    if (cache) {
+      return res.status(200).json({
+        success: true,
+        source: "redis",
+        message: "get from redis successfully",
+        data: JSON.parse(cache),
+      });
+    }
+
+    const resume = await Resume.findOne({ userId });
+    if (!resume) {
+      return res
+        .status(400)
+        .json({ success: false, message: "resume not found" });
+    }
+
+    await redis.set(`resume: ${userId}`, JSON.stringify(resume));
+
+    return res.status(200).json({
+      success: true,
+      source: "mongodb",
+      message: "get from mongodb successfully",
+      data: JSON.parse(cache),
+    });
+  } catch (error) {
     return res.status(200).json({
       success: false,
       message: error.message,
