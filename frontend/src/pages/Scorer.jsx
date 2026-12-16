@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { FiUploadCloud } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import api from "../../utils/axios.js";
 
 const Navbar = ({ label }) => {
   const navigate = useNavigate();
@@ -32,6 +33,25 @@ const Navbar = ({ label }) => {
 function Scorer({ user, setUser }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  const uploadResume = async () => {
+    if (!file) {
+      alert("Please upload Resume pdf");
+    }
+    try {
+      setLoading(true);
+      const formData = new FormData();
+      formData.append("resume", file);
+
+      const res = await api.post("/api/resume/upload", formData);
+      console.log(res);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      alert("Upload Failed");
+      setLoading(false);
+    }
+  };
   return (
     //upload section
     <div className="min-h-screen bg-white text-[#0A0A0A]">
@@ -82,6 +102,7 @@ function Scorer({ user, setUser }) {
             />
           </label>
           <motion.button
+            onClick={uploadResume}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 1.3 }}
             disabled={!file || loading}
