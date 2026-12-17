@@ -5,10 +5,10 @@ import Resume from "../models/resume.model.js";
 import fs from "fs";
 
 export const uploadResume = async (req, res) => {
+  const file = req.file;
   try {
-    const file = req.file;
     if (!file) {
-      return resizeBy.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "resume is not uploaded",
       });
@@ -16,7 +16,7 @@ export const uploadResume = async (req, res) => {
 
     const userId = req.headers["x-user-id"];
     if (!userId) {
-      return resizeBy.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "userId is notpresent",
       });
@@ -45,7 +45,7 @@ export const uploadResume = async (req, res) => {
 
     await redis.set(`resume: ${userId}`, JSON.stringify(resume));
 
-    await fs.unlinkSync(file.path);
+    fs.unlinkSync(file.path);
 
     return res.status(200).json({
       success: true,
@@ -53,11 +53,18 @@ export const uploadResume = async (req, res) => {
       data: resume,
     });
   } catch (error) {
-    if (file) {
-      await fs.unlinkSync(file.path);
+    console.error("Resume upload failed:", error);
+    if (file?.path) {
+      try {
+        fs.unlinkSync(file.path);
+      } catch (cleanupError) {
+        if (cleanupError.code !== "ENOENT") {
+          console.error("Failed to remove uploaded resume:", cleanupError);
+        }
+      }
     }
 
-    return res.status(200).json({
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -92,7 +99,7 @@ export const getResume = async (req, res) => {
       success: true,
       source: "mongodb",
       message: "get from mongodb successfully",
-      data: JSON.parse(cache),
+      data: resume,
     });
   } catch (error) {
     return res.status(200).json({

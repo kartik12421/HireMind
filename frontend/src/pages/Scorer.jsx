@@ -96,7 +96,7 @@ function Scorer({ user, setUser }) {
 
             <input
               type="file"
-              accept=".pdf"
+              accept="application/pdf,.pdf"
               className="hidden"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />

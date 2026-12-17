@@ -17,7 +17,7 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype === "appication/pdf") {
+  if (file.mimetype === "application/pdf") {
     cb(null, true);
   } else {
     cb(new Error("only PDF can be upload"), false);
