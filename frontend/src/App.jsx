@@ -5,10 +5,14 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { getCurrentUser } from "../apis/user.api.js";
 import Scorer from "./pages/Scorer.jsx";
+import { getResumeData } from "../apis/resume.api.js";
+import { useDispatch } from "react-redux";
+import { setResume } from "./redux/resumeSlice.js";
 
 function App() {
   const [user, setUser] = useState(null);
   const [loader, setLoader] = useState(true);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const getUser = async () => {
@@ -18,6 +22,15 @@ function App() {
     };
 
     getUser();
+  }, {});
+
+  useEffect(() => {
+    const getResume = async () => {
+      const res = await getResumeData();
+      dispatch(setResume(res?.data));
+    };
+
+    getResume();
   }, {});
 
   //loader

@@ -41,6 +41,7 @@ function Scorer({ user, setUser }) {
   const uploadResume = async () => {
     if (!file) {
       alert("Please upload Resume pdf");
+      return;
     }
     try {
       setLoading(true);
@@ -57,6 +58,12 @@ function Scorer({ user, setUser }) {
       setLoading(false);
     }
   };
+
+  if (resume) return (
+    <div className="text-black">
+      {resume.name}
+    </div>
+  )
   return (
     //upload section
     <div className="min-h-screen bg-white text-[#0A0A0A]">
@@ -72,7 +79,7 @@ function Scorer({ user, setUser }) {
         >
           <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
           <p className="relative text-[10px] text-white/40 tracking-widest uppercase mb-1.5">
-            Step 1 to 2 {resume?.name}
+            Step 1 to 2
           </p>
           <div className="relative w-full h-1 bg-white/10 rounded-full mb-4" />
           <div className="h-1 bg-white rounded-full w-1/2"></div>
