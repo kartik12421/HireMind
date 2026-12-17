@@ -3,6 +3,8 @@ import { useState } from "react";
 import { FiUploadCloud } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/axios.js";
+import { useDispatch, useSelector } from "react-redux";
+import { setResume } from "../redux/resumeSlice.js";
 
 const Navbar = ({ label }) => {
   const navigate = useNavigate();
@@ -33,6 +35,8 @@ const Navbar = ({ label }) => {
 function Scorer({ user, setUser }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { resume } = useSelector((state) => state.resume);
 
   const uploadResume = async () => {
     if (!file) {
@@ -44,6 +48,7 @@ function Scorer({ user, setUser }) {
       formData.append("resume", file);
 
       const res = await api.post("/api/resume/upload", formData);
+      dispatch(setResume(res?.data?.data));
       console.log(res);
       setLoading(false);
     } catch (error) {
@@ -67,7 +72,7 @@ function Scorer({ user, setUser }) {
         >
           <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
           <p className="relative text-[10px] text-white/40 tracking-widest uppercase mb-1.5">
-            Step 1 to 2
+            Step 1 to 2 {resume?.name}
           </p>
           <div className="relative w-full h-1 bg-white/10 rounded-full mb-4" />
           <div className="h-1 bg-white rounded-full w-1/2"></div>
