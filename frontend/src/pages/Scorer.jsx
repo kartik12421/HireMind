@@ -5,6 +5,40 @@ import { useNavigate } from "react-router-dom";
 import api from "../../utils/axios.js";
 import { useDispatch, useSelector } from "react-redux";
 import { setResume } from "../redux/resumeSlice.js";
+import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
+
+const ScoreRing = ({ score }) => {
+  const numericScore = Number(score);
+  const safeScore = Number.isFinite(numericScore)
+    ? Math.min(100, Math.max(0, numericScore))
+    : 0;
+  const color = safeScore >= 75 ? "#7c3aed" : safeScore >= 50 ? "#f59e0b" : "#ef4444";
+  return (
+    <div className="relative flex items-center justify-center">
+      <RadialBarChart
+        width={110}
+        height={110}
+        cx={55}
+        cy={55}
+        innerRadius={40}
+        outerRadius={53}
+        startAngle={90}
+        endAngle={-270}
+        data={[{ value: safeScore, fill: color }]}
+        barSize={8}
+      >
+        <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+        <RadialBar
+          background={{ fill: "#e5e7eb" }}
+          dataKey="value"
+          cornerRadius={8}
+        />
+      </RadialBarChart>
+
+      <div></div>
+    </div>
+  );
+};
 
 const Navbar = ({ label }) => {
   const navigate = useNavigate();
@@ -59,11 +93,44 @@ function Scorer({ user, setUser }) {
     }
   };
 
-  if (resume) return (
-    <div className="text-black">
-      {resume.name}
-    </div>
-  )
+  if (resume)
+    return (
+      <div className="min-h-screen bg-white text-[#0A0A0A]">
+        <Navbar label="Resume Scorer" />
+
+        <section className="max-w-6xl mx-auto px-3 pt-10 sm:pt-20 pb-8 space-y-3">
+          {/* header */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[15px] font-semibold text-black/80 tracking-widest uppercase mb-0.5">
+                Analysis of your resume
+              </p>
+              <h2 className="text-lg font-bold">{resume?.name}</h2>
+            </div>
+            <button
+              onClick={() => dispatch(setResume(null))}
+              className="text-[15px] sm:text-s text-black/70 hover:text-[#0A0A0A] border border-black/35 hover:border-black/90 px-2.5 py-1 rounded-lg transition-colors"
+            >
+              Upload again
+            </button>
+          </div>
+
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, duration: 0.5 }}
+            className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+          >
+            <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+
+            {/* chart */}
+            <div className="relative">
+              <ScoreRing score={resume?.score} />
+            </div>
+          </motion.div>
+        </section>
+      </div>
+    );
   return (
     //upload section
     <div className="min-h-screen bg-white text-[#0A0A0A]">
