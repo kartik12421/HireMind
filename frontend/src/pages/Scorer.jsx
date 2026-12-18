@@ -1,6 +1,13 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { FiUploadCloud } from "react-icons/fi";
+import {
+  FiAlertCircle,
+  FiTrendingUp,
+  FiUploadCloud,
+  FiUser,
+  FiZap,
+} from "react-icons/fi";
+import { LuLeafyGreen } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/axios.js";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,7 +19,8 @@ const ScoreRing = ({ score }) => {
   const safeScore = Number.isFinite(numericScore)
     ? Math.min(100, Math.max(0, numericScore))
     : 0;
-  const color = safeScore >= 75 ? "#7c3aed" : safeScore >= 50 ? "#f59e0b" : "#ef4444";
+  const color =
+    safeScore >= 75 ? "#7c3aed" : safeScore >= 50 ? "#f59e0b" : "#ef4444";
   return (
     <div className="relative flex items-center justify-center">
       <RadialBarChart
@@ -35,7 +43,28 @@ const ScoreRing = ({ score }) => {
         />
       </RadialBarChart>
 
-      <div></div>
+      <div className="absolute fle flex-col items-center">
+        <span className="text-lg font-bold text-white leading-none">
+          {score}
+        </span>
+        <span className="text-[15px] font-bold text-gray-300 my-0.5">/100</span>
+      </div>
+    </div>
+  );
+};
+
+const Tag = ({ text, color }) => {
+  const styles = {
+    purple: "bg-purple-50 text-purple-700 border-purple-200",
+    red: "bg-red-50 text-red-700 border-red-200",
+    green: "bg-green-50 text-green-700 border-green-200",
+    yellow: "bg-yellow-50 text-yellow-700 border-yellow-200",
+  };
+  return (
+    <div
+      className={`text-[10px] px-1.5 py-1 rounded-md border font-medium ${styles[color]}`}
+    >
+      {text}
     </div>
   );
 };
@@ -118,7 +147,7 @@ function Scorer({ user, setUser }) {
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, duration: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
             className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 flex flex-col items-center gap-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
           >
             <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
@@ -126,6 +155,115 @@ function Scorer({ user, setUser }) {
             {/* chart */}
             <div className="relative">
               <ScoreRing score={resume?.score} />
+            </div>
+            <div className="relative">
+              <p className="text-white/50 text-s mb-0.5">Resume Score</p>
+              <p className="text-lg sm:text-xl font-bold mb-1.5 text-white">
+                {resume?.score >= 75
+                  ? "Strong"
+                  : resume?.score >= 50
+                    ? "Average"
+                    : "Weak"}
+              </p>
+              <div className="flex items-center gap-1.5">
+                <FiUser className="text-cyan-500 text-s" size={23} />
+                <span className="text-white">{resume?.suggestedRole}</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* strengths and weaknesses */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+            >
+              <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+              <div className="relative z-10 w-full">
+                <div className="flex items-center gap-1.5 mb-2.5">
+                  <LuLeafyGreen size={27} className="shrink-0 text-green-600" />
+                  <span className="text-s font-semibold text-white">
+                    Strength
+                  </span>
+                </div>
+                <div className="relative flex flex-wrap gap-1.5">
+                  {resume?.strengths.map((s) => (
+                    <Tag text={s} key={s} color="green" className="text-2xl" />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+            >
+              <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+              <div className="relative z-10 w-full">
+                <div className="flex items-center gap-1.5 mb-2.5">
+                  <FiAlertCircle
+                    size={27}
+                    className="shrink-0 text-yellow-600"
+                  />
+                  <span className="text-s font-semibold text-white">
+                    Weaknesses
+                  </span>
+                </div>
+                <div className="relative flex flex-wrap gap-1.5">
+                  {resume?.weaknesses.map((s) => (
+                    <Tag text={s} key={s} color="yellow" className="text-2xl" />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* missing skills */}
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.68 }}
+            className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+          >
+            <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+            <div className="relative z-10 w-full">
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <FiZap size={27} className="shrink-0 text-red-600" />
+                <span className="text-s font-semibold text-white">
+                  Missing Skills
+                </span>
+              </div>
+              <div className="relative flex flex-wrap gap-1.5">
+                {resume?.missingSkills.map((s) => (
+                  <Tag text={s} key={s} color="red" className="text-2xl" />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.8 }}
+            className="relative overflow-hidden bg-[#000000]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 sm:flex-row shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+          >
+            <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
+            <div className="relative z-10 w-full">
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <FiTrendingUp size={27} className="shrink-0 text-purple-600" />
+                <span className="text-s font-semibold text-white">
+                  Recommendations
+                </span>
+              </div>
+              <div className="relative flex flex-wrap gap-1.5">
+                {resume?.recommendations.map((s) => (
+                  <Tag text={s} key={s} color="purple" className="text-2xl" />
+                ))}
+              </div>
             </div>
           </motion.div>
         </section>
