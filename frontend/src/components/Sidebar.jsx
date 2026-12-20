@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   {
     icon: <FiFileText size={15} />,
     label: "Resume Builder",
-    path: "/resume",
+    path: "/resume-builder",
   },
   {
     icon: <FiMap size={15} />,

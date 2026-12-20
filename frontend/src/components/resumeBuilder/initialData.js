@@ -22,3 +22,5 @@ const initialData = {
   // Step 6 - Education (array of objects)
   education: [],
 };
+
+export default initialData;
