@@ -1,6 +1,7 @@
 import { FiArrowLeft } from "react-icons/fi";
 import DownloadBtn from "./DownloadBtn";
 import { useEffect, useRef, useState } from "react";
+import ATSTemplate from "./ATSTemplate";
 
 function PreviewResume({ data, onBack, user, setUser }) {
   const resumeRef = useRef(null);
@@ -53,7 +54,19 @@ function PreviewResume({ data, onBack, user, setUser }) {
       {/* template */}
       <div className="overflow-hidden bg-[#F8F9FA] px-3 py-4 sm:px-6 sm:py-8">
         <div className="mx-auto flex justify-center">
-          <div></div>
+          <div
+            style={{
+              transform: `scale(${scale})`,
+              transformOrigin: "top center",
+            }}
+          >
+            <div
+              ref={resumeRef}
+              className="rounded-md bg-white shadow-[0_8px_32px_rgba(0,0,0,0.7)]"
+            >
+              <ATSTemplate data={data} />
+            </div>
+          </div>
         </div>
       </div>
     </div>
