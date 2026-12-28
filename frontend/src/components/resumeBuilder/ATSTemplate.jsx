@@ -24,6 +24,25 @@ function ATSTemplate({ data }) {
 
   const skillsCol1 = skillList.slice(0, halfList);
   const skillsCol2 = skillList.slice(halfList);
+
+  const renderDesc = (text) => {
+    if (!text) return null;
+
+    const lines = text
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    return (
+      <ul className="mt-1 ml-1 list-disc p-0">
+        {lines.map((line, i) => (
+          <li key={i} className="mb-[1px] text-[11px] leading-[1.6] text-black">
+            {line.replace(/^[-*]\s/, "")}
+          </li>
+        ))}
+      </ul>
+    );
+  };
   return (
     // header
     <div
@@ -58,13 +77,66 @@ function ATSTemplate({ data }) {
         </section>
       )}
 
+      {/* skills */}
       {skillList.length > 0 && (
         <section className="mb-3.25">
           <h2 className="mt-0 mb-2.25 border-b-[1.5px] border-black pb-0.75 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
             Technical Skills
           </h2>
 
-          
+          <div className="grid grid-cols-2 gap-y-0.5 gap-x-5">
+            <ul className="m-0 list-disc pl-4">
+              {skillsCol1.map((skill, i) => (
+                <li
+                  key={i}
+                  className="text-[11px] leading-[1.7] text-black capitalize"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+            <ul className="m-0 list-disc pl-4">
+              {skillsCol2.map((skill, i) => (
+                <li
+                  key={i}
+                  className="text-[11px] leading-[1.7] text-black capitalize"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* experience */}
+      {experience.length > 0 && (
+        <section className="mb-3.25">
+          <h2 className="mt-0 mb-2.25 border-b-[1.5px] border-black pb-0.75 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
+            Work Experience
+          </h2>
+
+          {experience.map((exp, i) => (
+            <div
+              key={i}
+              className="mb-[11px] break-inside-avoid print:break-inside-avoid"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="text-[12px] font-bold text-black">
+                  {exp.role}
+                </span>
+                <span className="ml-2 whitespace-nowrap text-[10.5px] text-black">
+                  {exp.duration}
+                </span>
+              </div>
+
+              <div className="mb-[2px] text-[12px] itlic text-black">
+                {exp.company}
+              </div>
+
+              {renderDesc(exp.description)}
+            </div>
+          ))}
         </section>
       )}
     </div>
