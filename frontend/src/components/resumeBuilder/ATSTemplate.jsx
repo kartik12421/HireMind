@@ -36,7 +36,7 @@ function ATSTemplate({ data }) {
     return (
       <ul className="mt-1 ml-1 list-disc p-0">
         {lines.map((line, i) => (
-          <li key={i} className="mb-[1px] text-[11px] leading-[1.6] text-black">
+          <li key={i} className="mb-px text-[11px] leading-[1.6] text-black">
             {line.replace(/^[-*]\s/, "")}
           </li>
         ))}
@@ -67,6 +67,7 @@ function ATSTemplate({ data }) {
         </div>
       </div>
 
+      {/* summary */}
       {summary && (
         <section className="mb-3.25">
           <h2 className="mt-0 mb-2.25 border-b-[1.5px] border-black pb-0.75 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
@@ -119,7 +120,7 @@ function ATSTemplate({ data }) {
           {experience.map((exp, i) => (
             <div
               key={i}
-              className="mb-[11px] break-inside-avoid print:break-inside-avoid"
+              className="mb-2.75 break-inside-avoid print:break-inside-avoid"
             >
               <div className="flex items-baseline justify-between">
                 <span className="text-[12px] font-bold text-black">
@@ -130,11 +131,83 @@ function ATSTemplate({ data }) {
                 </span>
               </div>
 
-              <div className="mb-[2px] text-[12px] itlic text-black">
+              <div className="mb-0.5 text-[12px] itlic text-black">
                 {exp.company}
               </div>
 
               {renderDesc(exp.description)}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* projects */}
+      {projects.length > 0 && (
+        <section className="mb-3.25">
+          <h2 className="mt-0 mb-2.25 border-b-[1.5px] border-black pb-0.75 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
+            Projects
+          </h2>
+
+          {projects.map((proj, i) => (
+            <div
+              key={i}
+              className="mb-2.75 break-inside-avoid print:break-inside-avoid"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="text-[12px] font-bold text-black">
+                  {proj.name}
+                </span>
+                {proj.github && (
+                  <span className="ml-2 whitespace-nowrap text-[10.5px] text-black">
+                    {proj.github}
+                  </span>
+                )}
+              </div>
+
+              {proj.techStack && (
+                <div className="mb-0.5 text-[12px] itlic text-black">
+                  <span className="font-bold">Tech Stack: </span>
+                  {proj.techStack}
+                </div>
+              )}
+
+              {renderDesc(proj.description)}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* education */}
+      {education.length > 0 && (
+        <section className="mb-3.25">
+          <h2 className="mt-0 mb-2.25 border-b-[1.5px] border-black pb-0.75 text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
+            Education
+          </h2>
+
+          {education.map((edu, i) => (
+            <div
+              key={i}
+              className="mb-2.75 break-inside-avoid print:break-inside-avoid"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="text-[12px] font-bold text-black">
+                  {edu.degree} {edu.branch ? `in ${edu.branch}` : ``}
+                </span>
+
+                <span className="ml-2 whitespace-nowrap text-[10.5px] text-black">
+                  {edu.year}
+                </span>
+              </div>
+
+              <div className="mb-0.5 text-[12px] itlic text-black">
+                {edu.college}
+                {edu.cgpa && (
+                  <span className="ml-[6px]">
+                    | CGPA: <strong>{edu.cgpa}</strong>
+                  </span>
+                )}
+              </div>
+              {renderDesc(proj.description)}
             </div>
           ))}
         </section>
