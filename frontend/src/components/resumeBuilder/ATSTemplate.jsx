@@ -202,7 +202,7 @@ function ATSTemplate({ data }) {
               <div className="mb-0.5 text-[12px] itlic text-black">
                 {edu.college}
                 {edu.cgpa && (
-                  <span className="ml-[6px]">
+                  <span className="ml-1.5">
                     | CGPA: <strong>{edu.cgpa}</strong>
                   </span>
                 )}

@@ -51,7 +51,9 @@ export const GoogleAuth = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ message: "internal server error", error: error.message });
+    res
+      .status(500)
+      .json({ message: "internal server error", error: error.message });
   }
 };
 
@@ -76,4 +78,22 @@ export const LogOut = async (req, res) => {
       .status(500)
       .json({ success: false, message: `LogOut error: ${error}` });
   }
+};
+
+export const useCoin = async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session;
+    if (!sessionId) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const session = await redis.get(`session: ${sessionId}`);
+    const sessionData = JSON.parse(session);
+
+    const { coins, action } = req.body;
+    if (!coins) {
+      return res
+        .status(400)
+        .json({ success: false, message: "coins are required" });
+    }
+  } catch (error) {}
 };
