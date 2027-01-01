@@ -13,6 +13,7 @@ import api from "../../utils/axios.js";
 import { useDispatch, useSelector } from "react-redux";
 import { setResume } from "../redux/resumeSlice.js";
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
+import { useCoins } from "../../apis/user.api.js";
 
 const ScoreRing = ({ score }) => {
   const numericScore = Number(score);
@@ -108,6 +109,14 @@ function Scorer({ user, setUser }) {
     }
     try {
       setLoading(true);
+      const coinResponse = await useCoins({
+        coins: 10,
+        action: "resume-scorer",
+      });
+      setUser((prev) => ({
+        ...prev,
+        interviewCoins: coinResponse?.interviewCoins,
+      }));
       const formData = new FormData();
       formData.append("resume", file);
 
