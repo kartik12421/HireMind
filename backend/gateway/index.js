@@ -33,7 +33,11 @@ app.use(
   isAuth,
   proxyWithHeaders(process.env.RESUME_SERVICE_URL),
 );
-app.use("/api/interview", isAuth, proxy(process.env.INTERVIEW_SERVICE_URL));
+app.use(
+  "/api/interview",
+  isAuth,
+  proxyWithHeaders(process.env.INTERVIEW_SERVICE_URL),
+);
 
 app.get("/api/me", isAuth, getCurrentUser);
 
