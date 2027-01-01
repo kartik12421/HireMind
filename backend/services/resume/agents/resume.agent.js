@@ -1,5 +1,5 @@
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
-import llm from "../config/llm.js";
+import llm from "../configs/llm.js";
 
 export const resumeAgent = async (resumeText) => {
   const res = await llm.invoke([
@@ -53,5 +53,5 @@ Response Format:
     new HumanMessage(resumeText),
   ]);
 
-  return res.content
+  return res.content;
 };

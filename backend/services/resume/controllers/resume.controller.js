@@ -1,6 +1,6 @@
 import redis from "../../../shared/redis/redis.js";
 import { resumeAgent } from "../agents/resume.agent.js";
-import extractText from "../config/pdf.js";
+import extractText from "../configs/pdf.js";
 import Resume from "../models/resume.model.js";
 import fs from "fs";
 
